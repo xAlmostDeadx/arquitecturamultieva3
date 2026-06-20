@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TuCrédito - Comparador Financiero Inteligente</title>
+    <style>
+        :root {
+            --primary-color: #0052cc;
+            --secondary-color: #00875a;
+            --dark-color: #172b4d;
+            --light-bg: #f4f5f7;
+            --white: #ffffff;
+            --text-muted: #5e6c84;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: var(--white);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .badge-status {
+            background-color: #e3f2fd;
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0747a6 0%, #0052cc 100%);
+            color: var(--white);
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Simulador Box (Falso Widget de Cotización) */
+        .simulator-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            padding: 30px;
+            max-width: 600px;
+            margin: -60px auto 40px auto;
+            color: var(--dark-color);
+        }
+
+        .simulator-card h3 {
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            font-size: 20px;
+            text-align: left;
+            border-bottom: 2px solid #dfe1e6;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dfe1e6;
+            border-radius: 6px;
+            font-size: 16px;
+            color: var(--dark-color);
+            background-color: #fafbfc;
+        }
+
+        .btn-simulate {
+            display: block;
+            width: 100%;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-simulate:hover {
+            background-color: #006644;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-box {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .feature-box h4 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--dark-color);
+        }
+
+        .feature-box p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            font-size: 14px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+
+        .academic-info {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-top: 15px;
+            border: 1px dashed rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">TuCrédito.cl</div>
+        <div class="badge-status">Capa Frontend Desacoplada (S3 + CloudFront)</div>
+    </header>
+
+    <section class="hero">
+        <h1>Simula y compara tu crédito en cuestión de segundos</h1>
+        <p>Conectamos con las principales instituciones bancarias de Chile para entregarte la mejor tasa del mercado. Sin filas, 100% digital y transparente.</p>
+    </section>
+
+    <section class="simulator-card">
+        <h3>Simulador de Crédito</h3>
+        
+        <form action="buscar_tasas.php" method="POST">
+            
+            <div class="form-group">
+                <label for="tipo-credito">Tipo de Crédito</label>
+                <select id="tipo-credito" name="tipo_credito">
+                    <option value="hipotecario">Crédito Hipotecario</option>
+                    <option value="consumo">Crédito de Consumo</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="monto">Monto a solicitar (en pesos CLP)</label>
+                <input type="number" id="monto" name="monto" placeholder="Ej: 5000000" required>
+            </div>
+
+            <div class="form-group">
+                <label for="plazo">Plazo</label>
+                <select id="plazo" name="plazo">
+                    <option value="240">20 años (Hipotecario)</option>
+                    <option value="300">25 años (Hipotecario)</option>
+                    <option value="36">36 meses (Consumo)</option>
+                    <option value="48">48 meses (Consumo)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-simulate">
+                Comparar Tasas Ahora
+            </button>
+            
+        </form>
+    </section>
+
+    <section class="features">
+        <div class="feature-box">
+            <h4>🔒 Cumplimiento Normativo Estricto</h4>
+            <p>Infraestructura diseñada bajo estándares financieros internacionales. Resguardo y aislamiento absoluto de perfiles de datos e historiales de cotización.</p>
+        </div>
+        <div class="feature-box">
+            <h4>⚡ Mitigación DDoS Nativa</h4>
+            <p>Al estar servidos a través de la Red de Entrega de Contenido (CDN) global de Amazon CloudFront, mitigamos de forma automática ataques volumétricos para garantizar alta disponibilidad.</p>
+        </div>
+        <div class="feature-box">
+            <h4>💼 Alianzas Estratégicas</h4>
+            <p>Conexión directa con las entidades bancarias y de financiamiento más relevantes de Chile, garantizando actualizaciones de tasas en tiempo real.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 TuCrédito SPA. Todos los derechos reservados.</p>
+        <p>Plataforma de simulación financiera operada y distribuida bajo arquitectura Multi-Cloud.</p>
+        
+        <div class="academic-info">
+            <strong>Evaluación Sumativa N°2 - Arquitectura Multi Cloud (INACAP)</strong><br>
+            <strong>Integrantes:</strong> Jose Luis Venegas - Juan Contreras<br>
+            <strong>Proyecto:</strong> Caso 4 - "TuCrédito" (FinTech)
+        </div>
+    </footer>
+
+</body>
+</html>
